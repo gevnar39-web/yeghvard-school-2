@@ -557,3 +557,13 @@ a.card.hl:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(12,34,50,
 .clockbox{background:linear-gradient(120deg,#08213a,#0f3558 60%,#1c5a3f)}
 .lbl{pointer-events:auto;cursor:pointer}
 .lbl:hover{background:#fff;color:var(--ink)}
+
+/* ---------- home hero: photo of York ---------- */
+.hero{background:linear-gradient(90deg,rgba(8,33,58,.5) 0%,rgba(8,33,58,.12) 60%,rgba(8,33,58,.22) 100%),url(../img/york.jpg) 50% 30%/cover no-repeat #4b5a63}
+.hero::after{content:none}
+.hero-card{background:rgba(8,33,58,.56);backdrop-filter:blur(1.5px);text-shadow:0 1px 6px rgba(8,33,58,.75)}
+.hero-card .btn-white{text-shadow:none}
+@media (min-width:1021px){.hero{padding:130px 0 90px;background-position:0 0,50% 12%}}
+
+/* ---------- vertical video ---------- */
+.vid.tall .video-wrap{aspect-ratio:9/16;max-width:min(420px,100%)}

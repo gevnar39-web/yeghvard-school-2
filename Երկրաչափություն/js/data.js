@@ -1,4 +1,4 @@
-/* All texts of the site: Armenian (hy), Russian (ru), English (en). */
+
 window.GEO = {
 hy: {
   brand: `Երկրաչափություն`,

@@ -95,6 +95,7 @@
   $('#zReset').addEventListener('click', () => { if (V) V.reset(); });
   $$('[data-layer]').forEach(c => c.addEventListener('change', () => V && V.setLayer(c.dataset.layer, c.checked)));
   $('#autoRot').addEventListener('change', e => V && V.setAuto(e.target.checked));
+  $('#skinOp').addEventListener('input', e => { $('#skinVal').textContent = e.target.value; if (V) V.setSkin(e.target.value / 100); });
   $('#bpm').addEventListener('input', e => { $('#bpmVal').textContent = e.target.value; if (V) V.setBpm(e.target.value); });
 
   if (V) {

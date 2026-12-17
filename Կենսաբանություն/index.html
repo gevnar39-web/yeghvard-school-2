@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&family=Noto+Sans+Armenian:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body data-page="home">
 <div id="siteHeader"></div>
@@ -67,6 +67,8 @@
           <label class="tog"><input type="checkbox" data-layer="outline" checked><span data-i18n="lay_skin"></span></label>
           <label class="tog"><input type="checkbox" data-layer="flow" checked><span data-i18n="lay_flow"></span></label>
           <label class="tog"><input type="checkbox" id="autoRot" checked><span data-i18n="lay_auto"></span></label>
+          <label class="bpm skin"><span><span data-i18n="skin_op"></span>: <b id="skinVal">40</b>%</span>
+            <input type="range" id="skinOp" min="0" max="100" value="40"></label>
           <label class="bpm"><span><span data-i18n="bpm"></span>: <b id="bpmVal">72</b> <span data-i18n="unit_bpm"></span></span>
             <input type="range" id="bpm" min="40" max="160" value="72"></label>
         </div>
@@ -103,10 +105,11 @@
 </main>
 <div id="siteFooter"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
-<script src="js/data.js"></script>
+<script src="js/data.js?v=3"></script>
 <script src="js/data-extra.js"></script>
-<script src="js/viewer.js"></script>
-<script src="js/app.js"></script>
+<script src="js/anatomy.js?v=3"></script>
+<script src="js/viewer.js?v=5"></script>
+<script src="js/app.js?v=3"></script>
 <script src="js/config.js"></script>
 <script src="js/chat.js"></script>
 </body>

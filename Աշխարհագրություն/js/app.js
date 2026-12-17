@@ -117,16 +117,19 @@ const $ = (s, r) => (r || document).querySelector(s);
     GEO.onLang(render);
   }
 
-  /* ---------- videos: video/hy.mp4, video/ru.mp4, video/en.mp4 ---------- */
+  /* ---------- videos: the list is VIDEOS in data.js, every video has its own title ---------- */
   const vids = $('#vidList');
   if (vids) {
-    vids.innerHTML = LANGS.map(l => `<section class="vid" data-l="${l}"><h2 class="h" data-i18n="v_${l}"></h2>
-      <div class="video-wrap"><video controls preload="metadata" playsinline><source src="video/${l}.mp4" type="video/mp4"></video>
+    vids.innerHTML = VIDEOS.map(v => `<section class="vid${v.tall ? ' tall' : ''}"><h2 class="h"></h2>
+      <div class="video-wrap"><video controls preload="metadata" playsinline src="video/${v.file}"></video>
       <div class="video-missing" hidden data-i18n="v_miss"></div></div></section>`).join('');
-    vids.querySelectorAll('.vid').forEach(s => {
-      const miss = s.querySelector('.video-missing');
-      s.querySelector('source').addEventListener('error', () => { miss.hidden = false; });
+    const items = Array.from(vids.querySelectorAll('.vid'));
+    items.forEach(s => {
+      const miss = s.querySelector('.video-missing'), el = s.querySelector('video');
+      el.addEventListener('error', () => { miss.hidden = false; });
+      el.addEventListener('play', () => items.forEach(o => { const x = o.querySelector('video'); if (x !== el) x.pause(); }));
     });
+    GEO.onLang(() => items.forEach((s, i) => { const n = pick(VIDEOS[i].title); s.querySelector('h2').textContent = n; s.querySelector('video').setAttribute('aria-label', n); }));
   }
 
   apply();

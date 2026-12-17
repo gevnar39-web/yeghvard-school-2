@@ -36,7 +36,7 @@
     el.innerHTML = `<span class="badge" style="--c:${col}"><i></i>${t(CATKEY[m.cat])}</span><h3>${pick(m.name)}</h3><p>${pick(m.d)}</p>${btn}`;
   }
   function renderModes() { $$('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode))); }
-  function choose(id) { sel = id; renderParts(); renderInfo(); if (V) V.focus(id); }
+  function choose(id) { sel = id; if (id !== 'bigben' && mode !== 'map') { mode = 'map'; renderModes(); } renderParts(); renderInfo(); if (V) V.focus(id); }
 
   $('#partsList').addEventListener('click', e => { const b = e.target.closest('.pbtn'); if (b) choose(b.dataset.id); });
   $('#info').addEventListener('click', e => { if (e.target.id === 'openBen') setMode('ben'); });
@@ -70,14 +70,16 @@
 
   /* ---------- WebGL ---------- */
   function build() {
-    if (!window.THREE) throw new Error('no three');
+    if (!window.THREE || !window.Landmarks) throw new Error('no three');
     const THREE = window.THREE, wrap = $('#stageWrap');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x3b5a80, 0.95));
-    const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(5, 10, 6); scene.add(sun);
+    const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 120);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x5d6f80, 0.68));
+    const sun = new THREE.DirectionalLight(0xfff4e0, 0.72); sun.position.set(5, 10, 6); scene.add(sun, sun.target);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 3;
 
     const KX = 0.62, X = lon => lon * KX, Z = lat => -(lat - 53);
     const BASE = -0.3, TOP = 0.12;
@@ -86,7 +88,7 @@
     const shapeOf = pts => { const s = new THREE.Shape(); pts.forEach((p, i) => { const x = X(p[0]), y = p[1] - 53; if (i) s.lineTo(x, y); else s.moveTo(x, y); }); s.closePath(); return s; };
     function slab(pts, color) {
       const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shapeOf(pts), { depth: TOP - BASE, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color, roughness: 0.95 }));
-      m.rotation.x = -Math.PI / 2; m.position.y = BASE; world.add(m); return m;
+      m.rotation.x = -Math.PI / 2; m.position.y = BASE; m.receiveShadow = true; world.add(m); return m;
     }
     /* simplified coast lines [lon, lat] */
     const GB = [[-5.71, 50.07], [-5.2, 49.96], [-4.15, 50.35], [-3.65, 50.22], [-3.4, 50.6], [-2.45, 50.52], [-1.95, 50.7], [-1.3, 50.78], [-0.78, 50.72], [-0.14, 50.82], [0.25, 50.73], [0.58, 50.85], [0.97, 50.91], [1.17, 51.08], [1.37, 51.13], [1.44, 51.37], [1.03, 51.37], [0.75, 51.45], [0.72, 51.53], [0.95, 51.62], [1.15, 51.79], [1.28, 51.94], [1.35, 51.96], [1.75, 52.48], [1.73, 52.61], [1.3, 52.93], [0.85, 52.97], [0.5, 52.95], [0.4, 52.76], [0.05, 52.95], [0.35, 53.15], [0.11, 53.58], [-0.15, 53.91], [-0.08, 54.12], [-0.4, 54.28], [-0.61, 54.49], [-1.06, 54.62], [-1.18, 54.69], [-1.38, 54.91], [-1.42, 55.02], [-1.6, 55.4], [-1.99, 55.77], [-2.52, 56.0], [-2.9, 56.2], [-2.59, 56.28], [-3.0, 56.45], [-2.58, 56.56], [-2.45, 56.72], [-2.2, 56.96], [-2.07, 57.14], [-1.78, 57.5], [-2.0, 57.69], [-2.96, 57.68], [-3.28, 57.72], [-3.87, 57.59], [-4.2, 57.5], [-4.05, 57.82], [-3.65, 58.1], [-3.08, 58.44], [-3.02, 58.64], [-3.37, 58.67], [-4.0, 58.6], [-5.0, 58.63], [-5.05, 58.45], [-5.2, 58.15], [-5.7, 57.7], [-5.7, 57.28], [-5.83, 57.0], [-6.2, 56.73], [-5.47, 56.41], [-5.55, 56.1], [-5.8, 55.31], [-4.8, 55.64], [-4.63, 55.46], [-4.85, 55.24], [-4.86, 54.63], [-4.4, 54.7], [-4.05, 54.84], [-3.26, 54.98], [-3.4, 54.87], [-3.6, 54.55], [-3.25, 54.1], [-2.9, 54.07], [-3.05, 53.82], [-3.0, 53.65], [-3.0, 53.4], [-3.2, 53.4], [-3.4, 53.35], [-3.83, 53.33], [-4.5, 53.42], [-4.65, 53.3], [-4.3, 53.15], [-4.6, 52.8], [-4.4, 52.9], [-4.05, 52.72], [-4.08, 52.41], [-4.67, 52.1], [-5.3, 51.88], [-5.05, 51.7], [-4.7, 51.67], [-3.95, 51.6], [-3.3, 51.4], [-3.18, 51.46], [-2.98, 51.55], [-2.7, 51.5], [-2.85, 51.44], [-2.98, 51.34], [-3.47, 51.21], [-4.1, 51.21], [-4.52, 51.02], [-4.95, 50.55], [-5.08, 50.42], [-5.5, 50.2]];
@@ -111,19 +113,14 @@
     /* Channel Tunnel under the sea */
     const tunnelG = new THREE.Group(); world.add(tunnelG);
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(X(1.12), -0.1, Z(51.1)), new THREE.Vector3(X(1.3), -0.17, Z(51.03)), new THREE.Vector3(X(1.55), -0.17, Z(50.97)), new THREE.Vector3(X(1.8), -0.1, Z(50.93))]);
-    const tubeMat = new THREE.MeshStandardMaterial({ color: 0xffc233, emissive: 0xff9d00, emissiveIntensity: 0.8 });
+    const tubeMat = new THREE.MeshStandardMaterial({ color: 0xffc233, emissive: 0xff9d00, emissiveIntensity: 0.8, transparent: true, side: THREE.DoubleSide, depthWrite: false });
     tunnelG.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.035, 8, false), tubeMat));
     const train = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })); tunnelG.add(train);
 
     /* Big Ben */
-    const ben = new THREE.Group(); const BS = 1.2;
-    const stone = new THREE.MeshStandardMaterial({ color: 0xd9c590, roughness: 0.9 }), dark = new THREE.MeshStandardMaterial({ color: 0x46535f, roughness: 0.8 }), gold = new THREE.MeshStandardMaterial({ color: 0xd4a72c, metalness: 0.6, roughness: 0.4 });
-    const addBox = (w, h, y, mat) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), mat); b.position.y = y + h / 2; ben.add(b); return b; };
-    addBox(0.11, 0.3, 0, stone); addBox(0.125, 0.025, 0.3, gold); addBox(0.14, 0.13, 0.325, stone); addBox(0.12, 0.08, 0.455, stone); addBox(0.13, 0.015, 0.535, gold);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.1, 4), dark); roof.rotation.y = Math.PI / 4; roof.position.y = 0.6; ben.add(roof);
-    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.01, 0.07, 6), gold); spire.position.y = 0.685; ben.add(spire);
-    const cc = document.createElement('canvas'); cc.width = cc.height = 256; const cx = cc.getContext('2d');
-    const clockTex = new THREE.CanvasTexture(cc); let lastSec = -1;
+    const LM = window.Landmarks(THREE), BS = 1.0;
+    const cc = document.createElement('canvas'); cc.width = cc.height = 512; const cx = cc.getContext('2d'); cx.scale(2, 2);
+    const clockTex = new THREE.CanvasTexture(cc); clockTex.anisotropy = 4; let lastSec = -1;
     function drawClock(p) {
       cx.clearRect(0, 0, 256, 256);
       cx.fillStyle = '#d4a72c'; cx.beginPath(); cx.arc(128, 128, 126, 0, 7); cx.fill();
@@ -141,21 +138,19 @@
       clockTex.needsUpdate = true;
     }
     drawClock({ h: 10, m: 10, s: 0 });
-    const faceMat = new THREE.MeshBasicMaterial({ map: clockTex });
-    [0, 1, 2, 3].forEach(i => {
-      const f = new THREE.Mesh(new THREE.CircleGeometry(0.05, 48), faceMat); f.userData.mid = 'bigben';
-      const a = i * Math.PI / 2; f.position.set(Math.sin(a) * 0.0715, 0.39, Math.cos(a) * 0.0715); f.rotation.y = a; ben.add(f);
-    });
-    ben.traverse(o => { if (o.isMesh) o.userData.mid = 'bigben'; });
+    const ben = LM.tower(clockTex);
+    const benHit = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); benHit.position.y = 0.38; benHit.userData.mid = 'bigben'; ben.add(benHit);
     const bm = marker('bigben'); ben.position.set(X(bm.lon), TOP, Z(bm.lat)); ben.scale.setScalar(BS); world.add(ben);
 
     /* pins + labels */
     const pins = new THREE.Group(); world.add(pins);
     const labelBox = $('#labels'), hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
     const pinOf = {}, lblOf = {};
+    const MINI = { edinburgh: 0.2, cardiff: 0.2, nevis: 0.3, snowdon: 0.25 };                       // small models that are always on the map
     MARKERS.forEach(m => {
       const col = new THREE.Color(CATCOL[m.cat]), g = new THREE.Group();
-      if (m.id !== 'bigben') {
+      if (MINI[m.id]) { const hit = new THREE.Mesh(new THREE.SphereGeometry(MINI[m.id] * 0.95, 10, 8), hitMat); hit.position.set(X(m.lon), TOP + 0.08, Z(m.lat)); hit.userData.mid = m.id; world.add(hit); }
+      else if (m.id !== 'bigben') {
         const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 8), new THREE.MeshStandardMaterial({ color: 0xffffff })); stem.position.y = 0.1;
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.4 })); head.position.y = 0.23; head.userData.mid = m.id;
         const hit = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), hitMat); hit.position.y = 0.23; hit.userData.mid = m.id;
@@ -166,15 +161,49 @@
       const d = document.createElement('span'); d.className = 'lbl'; d.style.setProperty('--c', CATCOL[m.cat]); d.addEventListener('click', () => choose(m.id)); labelBox.appendChild(d); lblOf[m.id] = d;
     });
     const labelPos = id => {
-      const m = marker(id), v = new THREE.Vector3(X(m.lon), (id === 'channel' ? 0 : TOP) + (id === 'bigben' ? 0.9 * BS : 0.36), Z(m.lat)); return v;
+      const m = marker(id), L = lands[id];
+      if (L && L.M) { const s = L.M.group.scale.x; return new THREE.Vector3(L.x, TOP + 0.04 * s + L.M.top * s * (id === 'bigben' ? 0 : 1) + (id === 'bigben' ? 0.82 * BS : 0.02) + (1 - L.k) * (CH[id] ? 0.36 : 0), L.z); }
+      return new THREE.Vector3(X(m.lon), (id === 'channel' ? 0 : TOP) + (id === 'bigben' ? 0.82 * BS : 0.36), Z(m.lat));
     };
 
+    /* ---------- detailed models: they rise from the ground when a place is selected ---------- */
+    const CH = { dover: 1, folkestone: 1, coquelles: 1 };
+    // full = size of the open model, at = [lon, lat] of the centre, th/ph/r = camera
+    const LAND = {
+      bigben: { full: 0.74, th: 0.3, ph: 1.12, r: 2.5, ty: 0.28 }, edinburgh: { full: 0.62, th: 0.35, ph: 1.08, r: 1.85, ty: 0.12 }, cardiff: { full: 0.6, th: -0.25, ph: 0.98, r: 1.8, ty: 0.06 },
+      nevis: { full: 0.75, th: 0.2, ph: 1.14, r: 2.25, ty: 0.18 }, snowdon: { full: 0.66, th: -0.3, ph: 1.1, r: 2.0, ty: 0.15 },
+      dover: { full: 0.2, at: [1.27, 51.19], th: 0.15, ph: 1.12, r: 0.6, ty: 0.03 }, folkestone: { full: 0.2, at: [1.06, 51.14], th: -0.65, ph: 1.02, r: 0.6, ty: 0.02 }, coquelles: { full: 0.2, at: [1.9, 50.86], th: 0.65, ph: 1.02, r: 0.6, ty: 0.02 }
+    };
+    const lands = {};
+    Object.keys(LAND).forEach(id => { const m = marker(id), a = LAND[id].at || [m.lon, m.lat]; lands[id] = { id, x: X(a[0]), z: Z(a[1]), k: 0, grow: 1, M: null }; });
+    function need(id) {
+      const L = lands[id]; if (L.M) return L;
+      L.M = LM.make(id); L.M.group.position.set(L.x, TOP, L.z); L.M.group.scale.setScalar(MINI[id] || 0.001); world.add(L.M.group); return L;
+    }
+    Object.keys(MINI).forEach(need);
+    let opened = null;
+    function animateLands(dt, tNow) {
+      if (sel !== opened) { opened = sel; if (lands[sel]) { need(sel); lands[sel].grow = calm ? 1 : 0; } }
+      const openK = lands[sel] ? lands[sel].k : 0;      // the other small models step aside
+      Object.keys(lands).forEach(id => {
+        const L = lands[id], C = LAND[id]; if (!L.M) return; const on = id === sel;
+        L.k += ((on ? 1 : 0) - L.k) * Math.min(1, dt * (on ? 6 : 5)); if (on && L.k > 0.998) L.k = 1; if (!on && L.k < 0.004) L.k = 0;
+        L.grow = on ? Math.min(1, L.grow + dt / 2.4) : 1;
+        const s0 = (MINI[id] || 0) * (on ? 1 : 1 - openK), s = s0 + (C.full - s0) * L.k; L.M.group.visible = s > 0.004; if (!L.M.group.visible) return;
+        L.M.group.scale.setScalar(s); L.M.group.position.y = TOP + 0.04 * s; L.M.setGrow(L.grow); L.M.update(tNow, dt);
+      });
+      const b = lands.bigben; ben.position.y = TOP + (b.M ? 0.04 * LAND.bigben.full * b.k : 0);
+      // simple map mountains make room for the open model
+      mountains.children.forEach(c => { let k = 1; Object.keys(lands).forEach(id => { const L = lands[id]; if (!L.M) return; const s = L.M.group.scale.x, d = Math.hypot(c.position.x - L.x, c.position.z - L.z); if (MINI[id] && d < MINI[id]) k = 0; else if (d < s + 1.0) k = Math.min(k, 1 - L.k); }); c.visible = k > 0.02; c.scale.setScalar(Math.max(0.02, k)); c.position.y = TOP + c.geometry.parameters.height / 2 * k; });
+      // the shadow follows the open model
+      const o = lands[sel], size = o && o.M ? LAND[sel].full * 1.25 : 6, cxx = o ? o.x : -1.6, czz = o ? o.z : -1.5, sc = sun.shadow.camera;
+      sun.target.position.set(cxx, 0, czz); sun.position.set(cxx + size * 1.5, size * 3, czz + size * 1.8);
+      if (sc.right !== size) { sc.left = sc.bottom = -size; sc.right = sc.top = size; sc.near = size * 0.5; sc.far = size * 7; sun.shadow.normalBias = size * 0.004; sc.updateProjectionMatrix(); }
+    }
 
     /* ---------- animations that play when an object is selected ---------- */
-    const fxG = new THREE.Group(); world.add(fxG);
     const glow = (col, op) => new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
-    const rings = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 56), glow(0xffffff, 0)); m.rotation.x = -Math.PI / 2; m.renderOrder = 4; fxG.add(m); return m; });
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.5, 14, 1, true), glow(0xffffff, 0)); beam.renderOrder = 4; fxG.add(beam);
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Channel: flowing waves, ferries, cargo ships and the 33 km measuring line
     const chG = new THREE.Group(); chG.visible = false; world.add(chG);
@@ -185,15 +214,9 @@
     const chW = 8.0 * KX, chD = 2.2, chX = X(-1.6), chZ = Z(50.2);
     const tint = new THREE.Mesh(new THREE.PlaneGeometry(chW, chD), glow(0x5fd0f0, 0)); tint.rotation.x = -Math.PI / 2; tint.position.set(chX, 0.025, chZ); tint.renderOrder = 3; chG.add(tint);
     const waves = new THREE.Mesh(new THREE.PlaneGeometry(chW, chD), new THREE.MeshBasicMaterial({ map: waveTex, transparent: true, opacity: 0, depthWrite: false })); waves.rotation.x = -Math.PI / 2; waves.position.set(chX, 0.03, chZ); waves.renderOrder = 3; chG.add(waves);
-    function makeShip(col, len) {
-      const g = new THREE.Group(), white = new THREE.MeshStandardMaterial({ color: 0xffffff }), c = new THREE.MeshStandardMaterial({ color: col });
-      const hull = new THREE.Mesh(new THREE.BoxGeometry(len, 0.045, 0.07), c); hull.position.y = 0.03;
-      const deck = new THREE.Mesh(new THREE.BoxGeometry(len * 0.6, 0.035, 0.06), white); deck.position.set(-len * 0.05, 0.068, 0);
-      const bow = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.07, 4), c); bow.rotation.z = -Math.PI / 2; bow.rotation.x = Math.PI / 4; bow.position.set(len / 2 + 0.03, 0.03, 0);
-      g.add(hull, deck, bow); chG.add(g); return g;
-    }
-    const ferries = [0, 1, 2].map(() => makeShip(0x1f5f8b, 0.2));
-    const cargo = [0, 1].map(i => makeShip(i ? 0xc8932a : 0x2e7d5b, 0.26));
+    function makeShip(col, len) { const g = LM.boat(col, len); chG.add(g); return g; }
+    const ferries = [0, 1, 2].map(() => makeShip(0x1f5f8b, 0.24));
+    const cargo = [0, 1].map(i => makeShip(i ? 0xc8932a : 0x2e7d5b, 0.3));
     const dv = new THREE.Vector3(X(1.36), 0.035, Z(51.12)), ca = new THREE.Vector3(X(1.86), 0.035, Z(50.99));
     const lane = new THREE.CatmullRomCurve3([[-5.2, 49.85], [-2.5, 50.25], [0.0, 50.42], [1.0, 50.7], [1.55, 51.02], [2.3, 51.3]].map(p => new THREE.Vector3(X(p[0]), 0.035, Z(p[1]))));
     const gris = new THREE.Vector3(X(1.58), 0.06, Z(50.87)), dov = new THREE.Vector3(X(1.31), 0.06, Z(51.13));
@@ -202,7 +225,7 @@
     const widthLbl = document.createElement('span'); widthLbl.className = 'lbl on'; widthLbl.style.setProperty('--c', '#d99a2b'); labelBox.appendChild(widthLbl);
     const widthText = { hy: '≈ 33 կմ', ru: '≈ 33 км', en: '≈ 33 km' };
     // Tunnel: extra trains running through it
-    const trains = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.05), new THREE.MeshBasicMaterial({ color: 0xffffff })); m.visible = false; tunnelG.add(m); return m; });
+    const trains = [0, 1, 2].map(() => { const m = LM.coach(0.13, 0xf4f5f6, 0x1f5f8b, 0x59626a, 0xf1c40f); m.scale.setScalar(0.8); m.visible = false; tunnelG.add(m); return m; });
     const fk = { ch: 0, tun: 0 };
     const TUN = ['dover', 'folkestone', 'coquelles'];
     const tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3();
@@ -227,21 +250,13 @@
       }
       // Tunnel: see-through sea, glowing tube, trains
       sea.material.opacity = 0.55 - 0.36 * fk.tun;
+      tubeMat.opacity = 1 - 0.62 * fk.tun; train.visible = fk.tun < 0.05;
       tubeMat.emissiveIntensity = 0.8 + fk.tun * (0.9 + 0.6 * Math.sin(tNow * 6));
       trains.forEach((m, i) => {
         m.visible = fk.tun > 0.05; if (!m.visible) return;
         const base = (tNow * 0.18 + i * 0.33) % 1, u = i % 2 ? 1 - base : base;
-        curve.getPoint(u, tmpP); curve.getTangent(u, tmpT); m.position.copy(tmpP); m.rotation.y = -Math.atan2(tmpT.z, tmpT.x);
+        curve.getPoint(u, tmpP); curve.getTangent(u, tmpT); m.position.copy(tmpP); m.position.y -= 0.02; m.rotation.y = -Math.atan2(tmpT.z, tmpT.x) + (i % 2 ? Math.PI : 0);
       });
-      // Ripples + light beam on the selected place (the Channel has its own animation)
-      const mk = sel ? marker(sel) : null;
-      rings.forEach((r, i) => {
-        if (!mk || isCh) { r.material.opacity = 0; return; }
-        const p = (tNow * 0.6 + i / 3) % 1, R = isTun ? 0.45 : sel === 'bigben' ? 0.7 : 0.9;
-        r.position.set(X(mk.lon), TOP + 0.015, Z(mk.lat));
-        r.scale.setScalar(0.1 + p * R); r.material.color.set(CATCOL[mk.cat]); r.material.opacity = (1 - p) * 0.75;
-      });
-      if (mk && !isCh && !isTun) { beam.position.set(X(mk.lon), TOP + 0.75, Z(mk.lat)); beam.material.color.set(CATCOL[mk.cat]); beam.material.opacity = 0.16 + 0.1 * Math.sin(tNow * 4); } else beam.material.opacity = 0;
     }
 
     /* camera: custom orbit */
@@ -254,7 +269,7 @@
       cam.lookAt(S.tx, S.ty, S.tz);
     }
     const wrapAng = a => Math.atan2(Math.sin(a), Math.cos(a));
-    let autoRot = false;
+    let autoRot = false, drift = false;
     function goTo(o) { Object.assign(G, o); if (o.th !== undefined) G.th = S.th + wrapAng(o.th - S.th); }
 
     /* input */
@@ -267,19 +282,19 @@
         const a = Array.from(ptrs.values()), before = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
         p.x = e.clientX; p.y = e.clientY;
         const b = Array.from(ptrs.values()), now = Math.hypot(b[0].x - b[1].x, b[0].y - b[1].y);
-        if (before > 0) G.r = clamp(G.r * before / now, 0.6, 26);
+        if (before > 0) G.r = clamp(G.r * before / now, 0.3, 26);
         moved = 99; return;
       }
       const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
       G.th -= dx * 0.006; S.th -= dx * 0.006; G.ph = clamp(G.ph - dy * 0.005, 0.12, 1.5); S.ph = clamp(S.ph - dy * 0.005, 0.12, 1.5);
-      if (moved > 4) auto(false, true);
+      if (moved > 4) { auto(false, true); drift = false; }
     });
     const up = e => {
       if (ptrs.has(e.pointerId) && ptrs.size === 1 && moved < 5) clickAt(e);
       ptrs.delete(e.pointerId);
     };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => ptrs.delete(e.pointerId));
-    canvas.addEventListener('wheel', e => { e.preventDefault(); G.r = clamp(G.r * (e.deltaY > 0 ? 1.1 : 0.9), 0.6, 26); }, { passive: false });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); G.r = clamp(G.r * (e.deltaY > 0 ? 1.1 : 0.9), 0.3, 26); }, { passive: false });
     function auto(on, fromUser) { autoRot = on; if (fromUser) $('#autoRot').checked = false; }
 
     /* picking */
@@ -287,9 +302,9 @@
     scene.traverse(o => { if (o.isMesh && o.userData.mid) targets.push(o); });
     function pickAt(e) {
       const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-      ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(targets, false)[0]; return h ? h.object.userData.mid : null;
+      ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(targets, false).find(q => q.object.userData.mid === 'bigben' || q.object.userData.mid === 'channel' || MINI[q.object.userData.mid] || pinOf[q.object.userData.mid].visible); return h ? h.object.userData.mid : null;
     }
-    function clickAt(e) { const id = pickAt(e); if (id) { if (id === 'bigben') { sel = 'bigben'; renderParts(); renderInfo(); V.focus('bigben'); } else choose(id); } }
+    function clickAt(e) { const id = pickAt(e); if (id && id !== sel) choose(id); }
     const tip = $('#tip');
     function hover(e) {
       if (e.pointerType === 'touch') return;
@@ -298,11 +313,13 @@
       const r = wrap.getBoundingClientRect(); tip.textContent = pick(marker(id).name); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false;
     }
 
+    /* narrow screens need more distance to fit the round plate */
+    const camR = id => LAND[id].r * Math.max(1, 1.25 / Math.max(0.5, cam.aspect));
     function resize() {
       const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       OV.r = 15.5 * Math.max(1, Math.sqrt(1.1 / (w / h)));      // keep the whole island in view on narrow screens
-      if (mode === 'map' && !sel) G.r = OV.r;
+      if (mode === 'map' && !sel) G.r = OV.r; else if (lands[sel]) G.r = camR(sel);
     }
     if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap); window.addEventListener('resize', resize); resize();
 
@@ -311,16 +328,17 @@
     const v3 = new THREE.Vector3();
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
-      if (autoRot && !ptrs.size) G.th += dt * 0.25;
+      if (autoRot && !ptrs.size) G.th += dt * 0.25; else if (drift && !calm && !ptrs.size) G.th = drift.th + Math.sin((tt - drift.t) * 0.22) * 0.45;
+      animateLands(dt, tt);
       ['tx', 'ty', 'tz', 'th', 'ph', 'r'].forEach(k => { S[k] += (G[k] - S[k]) * Math.min(1, dt * 7); });
       place();
       train.position.copy(curve.getPoint((Math.sin(tt * 0.6) + 1) / 2));
-      Object.keys(pinOf).forEach(id => { const p = pinOf[id]; if (id !== 'bigben') p.scale.setScalar(id === sel ? 1.4 + Math.sin(tt * 5) * 0.08 : 1); });
+      Object.keys(pinOf).forEach(id => { const p = pinOf[id]; if (id === 'bigben' || MINI[id]) return; p.visible = !(CH[sel] && CH[id]); p.scale.setScalar((id === sel ? 1.4 + Math.sin(tt * 5) * 0.08 : 1) * clamp(S.r / 5, 0.25, 1)); });
       // labels
       const w = wrap.clientWidth, h = wrap.clientHeight;
       MARKERS.forEach(m => {
         const d = lblOf[m.id]; v3.copy(labelPos(m.id)); v3.project(cam);
-        const wanted = ALWAYS.has(m.id) || m.id === sel || S.r < 4.5;
+        const wanted = lands[sel] ? m.id === sel : ALWAYS.has(m.id) || m.id === sel || S.r < 4.5;
         const show = labelsOn && wanted && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && (mode === 'map' ? true : m.id === 'bigben');
         d.style.display = show ? '' : 'none';
         if (show) { d.style.transform = `translate(${(v3.x * 0.5 + 0.5) * w}px,${(-v3.y * 0.5 + 0.5) * h}px) translate(-50%,-100%)`; d.textContent = pick(m.name); d.classList.toggle('on', m.id === sel); }
@@ -333,18 +351,18 @@
       renderer.render(scene, cam);
       requestAnimationFrame(frame);
     }
+    const BEN = () => ({ tx: ben.position.x, ty: TOP + 0.43 * BS, tz: ben.position.z, r: 1.35, ph: 1.4, th: 0 });
     place(); requestAnimationFrame(frame);
 
     return {
       focus(id) {
-        if (id === 'bigben') { if (mode === 'ben') goTo({ tx: ben.position.x, ty: TOP + 0.4 * BS, tz: ben.position.z, r: 2.7, ph: 1.28, th: 0 }); else goTo({ tx: ben.position.x, ty: 0, tz: ben.position.z, r: 5, ph: 0.9 }); return; }
+        drift = false;
+        if (lands[id]) { const L = lands[id], C = LAND[id], close = id === 'bigben' && mode === 'ben'; goTo(close ? BEN() : { tx: L.x, ty: TOP + C.ty, tz: L.z, r: camR(id), ph: C.ph, th: C.th }); if (!close) drift = { th: G.th, t: tt }; return; }
         if (id === 'channel') { goTo({ tx: X(-0.5), ty: 0, tz: Z(50.45), r: 7.5, ph: 0.8, th: 0 }); return; }
-        if (TUN.includes(id)) { goTo({ tx: X(1.46), ty: 0, tz: Z(51.02), r: 4.8, ph: 0.72, th: 0 }); return; }
-        const m = marker(id); goTo({ tx: X(m.lon), ty: 0, tz: Z(m.lat), r: 5, ph: 0.9 });
       },
-      overview() { goTo({ tx: OV.tx, ty: OV.ty, tz: OV.tz, r: OV.r, ph: OV.ph, th: 0 }); },
-      bigBen() { goTo({ tx: ben.position.x, ty: TOP + 0.4 * BS, tz: ben.position.z, r: 2.7, ph: 1.28, th: 0 }); },
-      zoom(k) { G.r = clamp(G.r * k, 0.6, 26); },
+      overview() { drift = false; goTo({ tx: OV.tx, ty: OV.ty, tz: OV.tz, r: OV.r, ph: OV.ph, th: 0 }); },
+      bigBen() { drift = false; goTo(BEN()); },
+      zoom(k) { G.r = clamp(G.r * k, 0.3, 26); },
       auto(on) { autoRot = on; },
       layer(name, on) { if (name === 'tunnel') tunnelG.visible = on; if (name === 'mountains') mountains.visible = on; if (name === 'labels') labelsOn = on; },
       setTime(p) { if (p.s !== lastSec) { lastSec = p.s; drawClock(p); } }

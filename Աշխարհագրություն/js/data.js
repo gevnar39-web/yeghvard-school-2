@@ -33,7 +33,7 @@ const UI = {
     key_saved: 'Բանալին պահված է միայն այս բրաուզերում։', key_none: 'Բանալի չկա. օգնականը պատասխանում է ներկառուցված նոթերով։', key_get: 'Ստանալ բանալի ↗',
     ai_q1: 'Ի՞նչ է Լա Մանշը', ai_q2: 'Որքա՞ն է Եվրոթունելի երկարությունը', ai_q3: 'Ի՞նչ է Բիգ Բենը', ai_q4: 'Ո՞ր ժամն է հիմա Լոնդոնում', ai_q5: 'Ինչպե՞ս անցնել Լա Մանշը',
     hl_title: 'Ինչ կա կայքում',
-    d_brit: 'Կղզու աշխարհագրությունը՝ մասեր, լեռներ, գետեր, կլիմա։', d_manche: 'Ի՞նչ է Լա Մանշը և ինչպես են այն անցել։', d_tunnel: 'Ինչպես կառուցեցին թունելը ծովի տակ։', d_quiz: 'Ստուգիր գիտելիքներդ։', d_video: 'Տեսանյութեր հայերեն, ռուսերեն և անգլերեն։',
+    d_brit: 'Կղզու աշխարհագրությունը՝ մասեր, լեռներ, գետեր, կլիմա։', d_manche: 'Ի՞նչ է Լա Մանշը և ինչպես են այն անցել։', d_tunnel: 'Ինչպես կառուցեցին թունելը ծովի տակ։', d_quiz: 'Ստուգիր գիտելիքներդ։', d_video: 'Բրիտանիայի պատմությունը, հայտնի վայրերը և Եվրոթունելը։',
     f_facts: 'Մի հայացքով', more: 'Տեսնել 3D քարտեզի վրա →',
     br_title: 'Մեծ Բրիտանիա', br_lead: 'Մեծ Բրիտանիան Եվրոպայի ամենամեծ կղզին է։ Մայրցամաքից այն բաժանում են Լա Մանշը և Հյուսիսային ծովը։',
     ma_title: 'Լա Մանշ', ma_lead: 'Լա Մանշը ծովային նեղ ծոց է Մեծ Բրիտանիայի և Ֆրանսիայի միջև՝ Ատլանտյան օվկիանոսի մասը։',
@@ -41,8 +41,7 @@ const UI = {
     qz_title: 'Ստուգիր գիտելիքներդ', qz_sub: 'Ընտրիր ճիշտ պատասխանը։', qz_q: 'Հարց', qz_next: 'Հաջորդը', qz_finish: 'Ավարտել', qz_score: 'Քո արդյունքը', qz_again: 'Սկսել նորից',
     qz_right: 'Ճիշտ է։', qz_wrong: 'Սխալ է։ Ճիշտ պատասխանը՝',
     qz_g1: 'Գերազանց։ Դու իսկական աշխարհագետ ես։', qz_g2: 'Լավ արդյունք։ Մի փոքր էլ՝ և կատարյալ կլինի։', qz_g3: 'Արժե նորից կարդալ բաժինները և փորձել կրկին։',
-    v_title: 'Տեսանյութեր', v_sub: 'Նույն թեման՝ երեք լեզվով։ Ընտրիր քեզ հարմար լեզուն։', v_miss: 'Տեսանյութը շուտով կավելացվի։',
-    v_hy: 'Հայերեն', v_ru: 'Русский', v_en: 'English'
+    v_title: 'Տեսանյութեր', v_sub: 'Երեք տեսանյութ Մեծ Բրիտանիայի մասին՝ հայերեն։', v_miss: 'Տեսանյութը շուտով կավելացվի։'
   },
   ru: {
     n_home: 'Главная', n_brit: 'Великобритания', n_manche: 'Ла-Манш', n_tunnel: 'Евротоннель', n_quiz: 'Тест', n_video: 'Видео',
@@ -77,7 +76,7 @@ const UI = {
     key_saved: 'Ключ сохранён только в этом браузере.', key_none: 'Ключа нет: помощник отвечает по встроенным заметкам.', key_get: 'Получить ключ ↗',
     ai_q1: 'Что такое Ла-Манш?', ai_q2: 'Какой длины Евротоннель?', ai_q3: 'Что такое Биг-Бен?', ai_q4: 'Который час сейчас в Лондоне?', ai_q5: 'Как пересечь Ла-Манш?',
     hl_title: 'Что есть на сайте',
-    d_brit: 'География острова: части, горы, реки, климат.', d_manche: 'Что такое Ла-Манш и как его пересекали.', d_tunnel: 'Как построили тоннель под морем.', d_quiz: 'Проверьте свои знания.', d_video: 'Видео на армянском, русском и английском.',
+    d_brit: 'География острова: части, горы, реки, климат.', d_manche: 'Что такое Ла-Манш и как его пересекали.', d_tunnel: 'Как построили тоннель под морем.', d_quiz: 'Проверьте свои знания.', d_video: 'История Британии, её известные места и Евротоннель.',
     f_facts: 'Коротко', more: 'Показать на 3D-карте →',
     br_title: 'Великобритания', br_lead: 'Великобритания — крупнейший остров Европы. От материка её отделяют Ла-Манш и Северное море.',
     ma_title: 'Ла-Манш', ma_lead: 'Ла-Манш — узкий морской пролив между Великобританией и Францией, часть Атлантического океана.',
@@ -85,8 +84,7 @@ const UI = {
     qz_title: 'Проверьте знания', qz_sub: 'Выберите верный ответ.', qz_q: 'Вопрос', qz_next: 'Дальше', qz_finish: 'Завершить', qz_score: 'Ваш результат', qz_again: 'Начать заново',
     qz_right: 'Верно!', qz_wrong: 'Неверно. Правильный ответ:',
     qz_g1: 'Отлично! Вы настоящий географ.', qz_g2: 'Хороший результат. Ещё чуть-чуть — и будет идеально.', qz_g3: 'Стоит перечитать разделы и попробовать снова.',
-    v_title: 'Видео', v_sub: 'Одна тема на трёх языках. Выберите удобный.', v_miss: 'Видео скоро появится.',
-    v_hy: 'Հայերեն', v_ru: 'Русский', v_en: 'English'
+    v_title: 'Видео', v_sub: 'Три видео о Великобритании на армянском языке.', v_miss: 'Видео скоро появится.'
   },
   en: {
     n_home: 'Home', n_brit: 'Great Britain', n_manche: 'English Channel', n_tunnel: 'Channel Tunnel', n_quiz: 'Quiz', n_video: 'Videos',
@@ -121,7 +119,7 @@ const UI = {
     key_saved: 'The key is stored only in this browser.', key_none: 'No key: the helper answers from its built-in notes.', key_get: 'Get a key ↗',
     ai_q1: 'What is the English Channel?', ai_q2: 'How long is the Channel Tunnel?', ai_q3: 'What is Big Ben?', ai_q4: 'What time is it in London now?', ai_q5: 'How can you cross the Channel?',
     hl_title: 'What is on this site',
-    d_brit: 'Geography of the island: nations, mountains, rivers, climate.', d_manche: 'What the Channel is and how people crossed it.', d_tunnel: 'How the tunnel under the sea was built.', d_quiz: 'Test your knowledge.', d_video: 'Videos in Armenian, Russian and English.',
+    d_brit: 'Geography of the island: nations, mountains, rivers, climate.', d_manche: 'What the Channel is and how people crossed it.', d_tunnel: 'How the tunnel under the sea was built.', d_quiz: 'Test your knowledge.', d_video: 'The history of Britain, its famous places and the Channel Tunnel.',
     f_facts: 'At a glance', more: 'Show on the 3D map →',
     br_title: 'Great Britain', br_lead: 'Great Britain is the largest island in Europe. The English Channel and the North Sea separate it from the mainland.',
     ma_title: 'The English Channel', ma_lead: 'The English Channel (La Manche) is a narrow sea between Great Britain and France, an arm of the Atlantic Ocean.',
@@ -129,12 +127,18 @@ const UI = {
     qz_title: 'Test your knowledge', qz_sub: 'Pick the right answer.', qz_q: 'Question', qz_next: 'Next', qz_finish: 'Finish', qz_score: 'Your score', qz_again: 'Try again',
     qz_right: 'Correct!', qz_wrong: 'Not quite. The right answer is:',
     qz_g1: 'Excellent! You are a true geographer.', qz_g2: 'Good result. A little more and it will be perfect.', qz_g3: 'Read the sections again and try once more.',
-    v_title: 'Videos', v_sub: 'One topic in three languages. Pick the one you like.', v_miss: 'The video will be added soon.',
-    v_hy: 'Հայերեն', v_ru: 'Русский', v_en: 'English'
+    v_title: 'Videos', v_sub: 'Three videos about Great Britain, in Armenian.', v_miss: 'The video will be added soon.'
   }
 };
 
 /* ---------- 3D map objects. cat: city | nature | chan ---------- */
+/* ---------- videos (files are in the video folder) ---------- */
+const VIDEOS = [
+  { file: 'hy.mp4', title: ['Լա Մանշ և Եվրոթունել', 'Ла-Манш и Евротоннель', 'The English Channel and the Channel Tunnel'] },
+  { file: 'history.mp4', tall: true, title: ['Մեծ Բրիտանիայի պատմության գլխավոր փուլերը', 'Главные этапы истории Великобритании', 'Key stages in the history of Great Britain'] },
+  { file: 'places.mp4', title: ['Բրիտանիայի հայտնի վայրերը', 'Известные места Британии', 'Famous places in Britain'] }
+];
+
 const MARKERS = [
   { id: 'bigben', cat: 'city', lon: -0.1246, lat: 51.5007,
     name: ['Բիգ Բեն (Լոնդոն)', 'Биг-Бен (Лондон)', 'Big Ben (London)'],
@@ -143,16 +147,20 @@ const MARKERS = [
         'Big Ben is the great bell of the Elizabeth Tower at the Palace of Westminster. The tower is about 96 m tall and the clock has been running since 1859. Zoom in to see what time it is right now.'] },
   { id: 'edinburgh', cat: 'city', lon: -3.19, lat: 55.95,
     name: ['Էդինբուրգ', 'Эдинбург', 'Edinburgh'],
-    d: ['Շոտլանդիայի մայրաքաղաքը։', 'Столица Шотландии.', 'The capital of Scotland.'] },
+    d: ['Շոտլանդիայի մայրաքաղաքը։ Մոդելի վրա՝ Էդինբուրգի ամրոցը ժայռի գագաթին, հին քաղաքի տները, Սենթ Ջայլսի տաճարը և Սքոթի հուշարձանը։',
+        'Столица Шотландии. На модели: Эдинбургский замок на скале, дома Старого города, собор Сент-Джайлс и монумент Скотта.',
+        'The capital of Scotland. The model shows Edinburgh Castle on its rock, the Old Town houses, St Giles’ Cathedral and the Scott Monument.'] },
   { id: 'cardiff', cat: 'city', lon: -3.18, lat: 51.48,
     name: ['Քարդիֆ', 'Кардифф', 'Cardiff'],
-    d: ['Ուելսի մայրաքաղաքը։', 'Столица Уэльса.', 'The capital of Wales.'] },
+    d: ['Ուելսի մայրաքաղաքը։ Մոդելի վրա՝ Քարդիֆի ամրոցը բլրի վրա, մեծ մարզադաշտը, Ուելսի հազարամյակի կենտրոնը և Տաֆ գետը։',
+        'Столица Уэльса. На модели: Кардиффский замок на холме, большой стадион, Центр тысячелетия Уэльса и река Тафф.',
+        'The capital of Wales. The model shows Cardiff Castle on its mound, the big stadium, the Wales Millennium Centre and the River Taff.'] },
   { id: 'nevis', cat: 'nature', lon: -5.0, lat: 56.80,
     name: ['Բեն Նևիս', 'Бен-Невис', 'Ben Nevis'],
-    d: ['Մեծ Բրիտանիայի ամենաբարձր գագաթը՝ 1345 մ, Շոտլանդիա։', 'Высшая точка Великобритании — 1345 м, Шотландия.', 'The highest peak in Great Britain — 1,345 m, Scotland.'] },
+    d: ['Մեծ Բրիտանիայի ամենաբարձր գագաթը՝ 1345 մ, Շոտլանդիա։ Ստորոտում՝ Գլենֆինանի կամրջի և շոգեքարշի մոդելը։', 'Высшая точка Великобритании — 1345 м, Шотландия. У подножия — модель виадука Гленфиннан с паровозом.', 'The highest peak in Great Britain — 1,345 m, Scotland. At its foot is a model of the Glenfinnan Viaduct with a steam train.'] },
   { id: 'snowdon', cat: 'nature', lon: -4.08, lat: 53.07,
     name: ['Սնոուդոն', 'Сноудон', 'Snowdon'],
-    d: ['Ուելսի ամենաբարձր գագաթը՝ 1085 մ։', 'Высшая точка Уэльса — 1085 м.', 'The highest peak in Wales — 1,085 m.'] },
+    d: ['Ուելսի ամենաբարձր գագաթը՝ 1085 մ։ Գագաթ է բարձրանում ատամնավոր երկաթուղու գնացքը։', 'Высшая точка Уэльса — 1085 м. На вершину поднимается поезд зубчатой железной дороги.', 'The highest peak in Wales — 1,085 m. A rack railway train climbs to the summit.'] },
   { id: 'dover', cat: 'chan', lon: 1.31, lat: 51.13,
     name: ['Դովեր', 'Дувр', 'Dover'],
     d: ['Դովերը խոշոր նավահանգիստ է Լա Մանշի ափին։ Այստեղ նեղուցն ամենանեղն է՝ Կալեից մոտ 33 կմ։', 'Дувр — крупный порт на берегу Ла-Манша. Здесь пролив самый узкий — около 33 км до Кале.', 'Dover is a major port on the Channel coast. The strait is narrowest here — about 33 km to Calais.'] },

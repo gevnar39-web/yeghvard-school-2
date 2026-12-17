@@ -24,7 +24,7 @@ const S = {
   nav_vit: L('Vitamins', 'Витамины', 'Վիտամիններ'),
 
   hero_kicker: L('Interactive anatomy', 'Интерактивная анатомия', 'Ինտերակտիվ անատոմիա'),
-  hero_title: L('The living circulatory system', 'Живая кровеносная система', 'Կենդանի արյունատար համակարգ'),
+  hero_title: L('The circulatory system', 'Кровеносная система', 'Արյունատար համակարգ'),
   hero_sub: L(
     'Rotate, zoom and tap any part — heart, arteries, veins, lungs — to learn what it is. Plus blood types, cholesterol and vitamins.',
     'Вращай, приближай и нажимай на любую часть — сердце, артерии, вены, лёгкие — и узнавай, что это. А ещё: группы крови, холестерин, витамины.',
@@ -45,9 +45,10 @@ const S = {
   lay_art: L('Arteries', 'Артерии', 'Զարկերակներ'),
   lay_vein: L('Veins', 'Вены', 'Երակներ'),
   lay_org: L('Organs', 'Органы', 'Օրգաններ'),
-  lay_skin: L('Body outline', 'Контур тела', 'Մարմնի ուրվագիծ'),
+  lay_skin: L('Skin', 'Кожа', 'Մաշկ'),
   lay_flow: L('Blood flow', 'Ток крови', 'Արյան հոսք'),
   lay_auto: L('Auto-rotate', 'Автовращение', 'Ավտոպտույտ'),
+  skin_op: L('Skin visibility', 'Видимость кожи', 'Մաշկի տեսանելիություն'),
   bpm: L('Heart rate', 'Пульс', 'Սրտի զարկ'),
   unit_bpm: L('bpm', 'уд/мин', 'զարկ/ր'),
   legend_ox: L('Oxygen-rich blood', 'Кровь, богатая кислородом', 'Թթվածնով հարուստ արյուն'),

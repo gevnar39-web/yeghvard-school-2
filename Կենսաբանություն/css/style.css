@@ -107,7 +107,7 @@ h1{margin:0 0 14px;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.1;font-weigh
 .controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:linear-gradient(90deg,#f5f8ff,#fff 50%,#fff3f5)}
 .tog{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:500;cursor:pointer;user-select:none}
 .tog input{accent-color:var(--red);width:17px;height:17px}
-.bpm{display:flex;flex-direction:column;font-size:.85rem;margin-left:auto;min-width:180px;gap:2px}
+.bpm{display:flex;flex-direction:column;font-size:.85rem;flex:1 1 180px;min-width:180px;gap:2px}
 .bpm input{accent-color:var(--red);width:100%}
 
 .side{display:grid;gap:16px;position:sticky;top:76px}
